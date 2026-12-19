@@ -173,6 +173,40 @@ describe('Tasks API (/api/tasks)', () => {
     });
   });
 
+  describe('Task list pagination validation', () => {
+    it('rejects invalid page and limit values and accepts the limit boundaries', async () => {
+      const { token } = await createUserAndToken('pagination@example.com', 'Pagination User');
+      const invalidQueries = [
+        ['page=0', 'Page must be a positive integer'],
+        ['page=-1', 'Page must be a positive integer'],
+        ['page=1.5', 'Page must be a positive integer'],
+        ['page=invalid', 'Page must be a positive integer'],
+        ['limit=0', 'Limit must be between 1 and 100'],
+        ['limit=101', 'Limit must be between 1 and 100'],
+        ['limit=50.5', 'Limit must be between 1 and 100'],
+        ['limit=invalid', 'Limit must be between 1 and 100'],
+      ];
+
+      for (const [query, message] of invalidQueries) {
+        const res = await request(app)
+          .get(`/api/tasks?${query}`)
+          .set('Authorization', `Bearer ${token}`);
+
+        expect(res.statusCode).toBe(400);
+        expect(res.body.message).toBe(message);
+      }
+
+      for (const limit of [1, 100]) {
+        const res = await request(app)
+          .get(`/api/tasks?page=1&limit=${limit}`)
+          .set('Authorization', `Bearer ${token}`);
+
+        expect(res.statusCode).toBe(200);
+        expect(res.body.pagination.limit).toBe(limit);
+      }
+    });
+  });
+
   describe('Filtering, Searching, Sorting & Dashboard Stats', () => {
     let token;
 

@@ -13,6 +13,7 @@ import {
   getStatusBadgeClasses,
   getCategoryBadgeClasses,
 } from '../utils/taskStyles';
+import Badge from './Badge';
 
 const TaskCard = ({
   task,
@@ -58,27 +59,27 @@ const TaskCard = ({
               {task.title}
             </button>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <span
+              <Badge
                 className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${getCategoryBadgeClasses(
                   task.category
                 )}`}
               >
                 {task.category}
-              </span>
-              <span
+              </Badge>
+              <Badge
                 className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${getPriorityBadgeClasses(
                   task.priority
                 )}`}
               >
                 {task.priority}
-              </span>
-              <span
+              </Badge>
+              <Badge
                 className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${getStatusBadgeClasses(
                   task.status
                 )}`}
               >
                 {task.status}
-              </span>
+              </Badge>
               <span
                 className={`inline-flex items-center gap-1 text-xs ${
                   overdue
@@ -135,20 +136,20 @@ const TaskCard = ({
       {/* Top badges */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span
+          <Badge
             className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getPriorityBadgeClasses(
               task.priority
             )}`}
           >
             {task.priority}
-          </span>
-          <span
+          </Badge>
+          <Badge
             className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${getCategoryBadgeClasses(
               task.category
             )}`}
           >
             {task.category}
-          </span>
+          </Badge>
         </div>
 
         <button
@@ -184,13 +185,13 @@ const TaskCard = ({
 
       {/* Status + Due Date */}
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-        <span
+        <Badge
           className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getStatusBadgeClasses(
             task.status
           )}`}
         >
           {task.status}
-        </span>
+        </Badge>
 
         <span
           className={`inline-flex items-center gap-1 text-xs ${

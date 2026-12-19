@@ -365,17 +365,17 @@ npm test
 
 ## 13. Code0 AI Development Experience
 
-> **Note:** Fill in the sections below *after* you actually use the Code0 VS Code extension on this repository. Replace each placeholder with your genuine prompts, observations, and independently verified outcomes.
+> Completed sections record CodeZero sessions and independent verification. Complete the remaining sections only after using CodeZero for those activities.
 
 ### 1. Understanding Project Architecture
-- **Goal / Prompt Used:** _[Document the actual prompt or question you asked Code0]_
-- **Code0 Suggestion / Output:** _[Summarize what Code0 explained or suggested]_
-- **Independent Verification & Outcome:** _[Describe how you verified it in the codebase and what you learned]_
+- **Goal / Prompt Used:** “Analyze this repository’s architecture. Trace how a task moves from the React UI through the Express routes and controller to MongoDB. Cite the relevant files. Don’t edit anything.”
+- **Code0 Suggestion / Output:** “React UI (`Tasks.jsx`) → `taskService` (calls `api`) → Express route (`taskRoutes`, protected by `authMiddleware`) → controller (`taskController`) → Mongoose `Task` model → MongoDB (via connection defined in `db.js`).”
+- **Independent Verification & Outcome:** Verified the flow in `frontend/src/pages/Tasks.jsx`, `frontend/src/services/taskService.js`, `frontend/src/services/api.js`, `backend/app.js`, `backend/routes/taskRoutes.js`, `backend/middleware/authMiddleware.js`, `backend/controllers/taskController.js`, `backend/models/Task.js`, `backend/server.js`, and `backend/config/db.js`. For task creation, the UI calls `taskService.createTask`, Axios posts to `/tasks` with the stored bearer token, the protected route validates the request and invokes `createTask`, and the controller calls `Task.create` with the authenticated user's ID. `server.js` connects to MongoDB through `config/db.js` before starting Express.
 
 ### 2. Developing Reusable React Components
-- **Goal / Prompt Used:** _[Document the actual prompt used with Code0 for a React component]_
-- **Code0 Suggestion / Output:** _[Summarize the code or refactor Code0 generated]_
-- **Independent Verification & Outcome:** _[Note any edits you made, props verified, and UI testing performed]_
+- **Goal / Prompt Used:** “Review `TaskCard.jsx`, `TaskDetailModal.jsx`, `TaskForm.jsx`, and their call sites. Identify one genuine opportunity to improve reusability, citing the code. Propose the smallest refactor and any behavior risks. Don’t edit files yet.”
+- **Code0 Suggestion / Output:** CodeZero found repeated badge `<span>` markup in `TaskCard.jsx` and `TaskDetailModal.jsx` and suggested a reusable component that accepts a label and classes.
+- **Independent Verification & Outcome:** Confirmed both components used the shared badge class helpers but repeated the badge element markup. Added `frontend/src/components/Badge.jsx` and replaced the repeated status, priority, and category badge spans while retaining their existing labels and class strings. The overdue badge remains unchanged because it has distinct icon markup. `cd frontend && npm run build` passed; Vite emitted a chunk-size advisory.
 
 ### 3. Creating REST API Endpoints
 - **Goal / Prompt Used:** _[Document the actual prompt used for Express routes/controllers/validators]_
@@ -388,9 +388,9 @@ npm test
 - **Independent Verification & Outcome:** _[Note how you verified queries, indexes, and stats against MongoDB]_
 
 ### 5. Debugging and Testing
-- **Goal / Prompt Used:** _[Document the actual error, bug, or test case you worked through with Code0]_
-- **Code0 Suggestion / Output:** _[Summarize the root cause analysis or fix suggested]_
-- **Independent Verification & Outcome:** _[Record the actual test command output or manual check confirming the fix]_
+- **Goal / Prompt Used:** “Review the backend task tests and validators. Identify one meaningful edge case that isn’t tested, citing the relevant files. Don’t edit anything yet.”
+- **Code0 Suggestion / Output:** CodeZero identified missing tests for pagination boundaries (`page` and `limit`) in `backend/tests/tasks.test.js`, pointing to the rules in `backend/validators/taskValidator.js`.
+- **Independent Verification & Outcome:** The validator already rejects out-of-range and non-integer values with HTTP 400, so CodeZero's claim that invalid values would pass through to the controller was not accurate. Added tests for invalid page/limit values and the valid minimum and maximum limits without changing production code. `cd backend && npm test -- --runTestsByPath tests/tasks.test.js` passed (1 suite, 8 tests).
 
 ---
 

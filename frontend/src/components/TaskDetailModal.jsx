@@ -14,6 +14,7 @@ import {
   getStatusBadgeClasses,
   getCategoryBadgeClasses,
 } from '../utils/taskStyles';
+import Badge from './Badge';
 
 const TaskDetailModal = ({ task, isOpen, onClose, onEdit, onDelete, onToggleComplete }) => {
   if (!isOpen || !task) return null;
@@ -31,20 +32,20 @@ const TaskDetailModal = ({ task, isOpen, onClose, onEdit, onDelete, onToggleComp
       <div className="card w-full max-w-lg overflow-hidden shadow-xl">
         <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 px-6 py-4 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2">
-            <span
+            <Badge
               className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${getStatusBadgeClasses(
                 task.status
               )}`}
             >
               {task.status}
-            </span>
-            <span
+            </Badge>
+            <Badge
               className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${getPriorityBadgeClasses(
                 task.priority
               )}`}
             >
               {task.priority} Priority
-            </span>
+            </Badge>
             {overdue && (
               <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300">
                 <AlertCircle className="h-3 w-3" />
@@ -103,13 +104,13 @@ const TaskDetailModal = ({ task, isOpen, onClose, onEdit, onDelete, onToggleComp
                 <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
                   Category
                 </p>
-                <span
+                <Badge
                   className={`mt-0.5 inline-flex rounded-md px-2 py-0.5 text-xs font-medium ${getCategoryBadgeClasses(
                     task.category
                   )}`}
                 >
                   {task.category}
-                </span>
+                </Badge>
               </div>
             </div>
 
